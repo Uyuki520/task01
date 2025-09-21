@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        div {
+            margin: 5px;
+        }
+
+        b {
+            color: blue;
+        }
+
+        label {
+            display: inline-block;
+            width: 80px;
+            text-align: right;
+        }
+
+        #captcha {
+            background-color: rgb(223, 173, 223)
+        }
+
+        .highlight {
+            background-color: rgb(216, 166, 216)
+        }
+
+        .footer {
+            margin-left: -4px;
+        }
+
+        .tip {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <b>欢迎注册会员</b>
+    </div>
+    <div id="login">
+        <form action="data.html" method="get">
+            <div>
+                <label for="phone">手机号码：</label>
+                <input type="text" id="phone" name="phone" placeholder="11位手机号" required />
+                <span style="color:red">必填</span>
+            </div>
+            <div>
+                <label for="pwd">创建密码：</label>
+                <input type="password" id="pwd" name="pwd" placeholder="8位密码" required />
+                <span style="color:red">必填</span>
+            </div>
+            <div>
+                <label for="email">注册邮箱：</label>
+                <input type="email" id="email" name="email" placeholder="例如 wustzz@sina.com" required />
+                <span style="color:red">必填</span>
+            </div>
+            <div>
+                <label for="vcode">验证码：</label>
+                <input type="text" id="vcode" name="vcode" required />
+                <em><strong><span id="captcha" style="color:rgb(111, 18, 198)">UJFg</span></em></strong>
+                <button type="button" id="refresh" style="cursor: pointer;">🔄</button>
+            </div>
+            <div>
+                <label type="sex">性别：</label>
+                <input type="radio" name="sex" value="male"> 男
+                <input type="radio" name="sex" value="female"> 女
+            </div>
+            <div>
+                <label for="bir">生日：</label>
+                <input type="text" id="bir" name="bir" value=" 年 / 月 / 日" />
+            </div>
+            <div>
+                <label for="age">年龄：</label>
+                <input type="text" id="age" name="age" />
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <label>籍贯：</label>
+                <select>
+                    <option>湖北省</option>
+                </select>
+                <select>
+                    <option>武汉</option>
+                </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <label>个人学历：</label>
+                <select name="edu">
+                    <option value="0">本科</option>
+                    <option value="1">研究生</option>
+                    <option value="2">博士生</option>
+                </select>
+            </div>
+    </div>
+    <div>
+        <label>月薪：</label>
+        <input type="range" id="score" name="score" min="3000" max="7000" step="5" value="5000">
+        <span id="msg"></span>
+    </div>
+    <div>
+        个人爱好：</label>
+        <input type="checkbox" name="hobby" value="song"> 唱歌
+        <input type="checkbox" name="hobby" value="run"> 跑步
+        <input type="checkbox" name="hobby" value="swim"> 游泳
+    </div>
+    <div action="/upload" method="post" enctype="multipart/form-data">
+        <label>个人照片：</label>
+        <input type="file" id="photo" name="photo" accept="image/*">
+        <img id="preview" src="" alt="图片预览" style="display:none; max-width:100px; max-height:100px; margin-left:10px;">
+    </div>
+    <div style="display: flex; align-items: center;">
+        <label>个人简历：</label>
+        <textarea name="intro" cols="50" rows="10"></textarea>
+    </div>
+    <div class="footer">
+        <label></label>
+        <input type="submit" value="提交" />
+        <input type="reset" value="重填" />
+    </div>
+    </form>
+    </div>
+</body>
+
+<script>
+    var msg = document.getElementById("msg");    
+    window.onload = function () {
+        msg.innerHTML = document.getElementById("score").value; // 获取区间域初始value值
+    }
+    document.getElementById("score").onchange = function () {
+        msg.innerHTML = this.value;
+    }
+
+
+    const refreshBtn = document.getElementById('refresh');
+    const captchaSpan = document.getElementById('captcha');
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    refreshBtn.addEventListener('click', () => {
+        let newCaptcha = '';
+        for (let i = 0; i < 4; i++) { newCaptcha += chars[Math.floor(Math.random() * chars.length)]; }
+        captchaSpan.textContent = newCaptcha;
+    });
+
+
+
+    const photoInput = document.getElementById('photo');
+    const previewImg = document.getElementById('preview');
+    photoInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                previewImg.src = event.target.result;
+                previewImg.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+
+</html>
