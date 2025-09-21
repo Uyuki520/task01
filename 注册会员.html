@@ -129,7 +129,7 @@
 <script>
     var msg = document.getElementById("msg");    
     window.onload = function () {
-        msg.innerHTML = document.getElementById("score").value; // 获取区间域初始value值
+        msg.innerHTML = document.getElementById("score").value;
     }
     document.getElementById("score").onchange = function () {
         msg.innerHTML = this.value;
@@ -144,8 +144,6 @@
         for (let i = 0; i < 4; i++) { newCaptcha += chars[Math.floor(Math.random() * chars.length)]; }
         captchaSpan.textContent = newCaptcha;
     });
-
-
 
     const photoInput = document.getElementById('photo');
     const previewImg = document.getElementById('preview');
